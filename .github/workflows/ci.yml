@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]   # main is tested by the Deploy workflow
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install
+        run: pip install -e . pytest ruff
+
+      - name: Lint
+        run: ruff check src tests scripts --select F,E9
+
+      - name: Test
+        run: pytest -q
+
+      - name: Check dataset config files
+        run: |
+          python - <<'PY'
+          import glob, json, sys
+          sys.path.insert(0, "src")
+          from tabledap_aws.catalog import _parse_dataset
+          bad = 0
+          for path in sorted(glob.glob("catalog/*.json")):
+              name = path.split("/")[-1]
+              if name == "server.json":
+                  json.load(open(path)); continue
+              try:
+                  doc = json.load(open(path))
+                  _parse_dataset(doc, name[:-5])
+                  if (doc.get("login") or {}).get("password"):
+                      raise ValueError('plain-text "password" found; use "password_hash"')
+                  print("ok  ", name)
+              except Exception as e:
+                  bad += 1
+                  print(f"::error file={path}::{e}")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ">=1.10.0"
+
+      - name: Terraform format and validate
+        run: |
+          terraform fmt -check -recursive terraform
+          terraform -chdir=terraform init -backend=false -input=false
+          terraform -chdir=terraform validate
+          terraform -chdir=terraform/bootstrap init -backend=false -input=false
+          terraform -chdir=terraform/bootstrap validate

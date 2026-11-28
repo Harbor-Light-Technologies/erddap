@@ -1,0 +1,118 @@
+name: Deploy
+
+# Tests, then builds the container image and deploys to AWS.
+#
+# One-time setup (see "Deploy from GitHub" in the README):
+#   repository variables   AWS_ROLE_ARN, AWS_REGION, TF_STATE_BUCKET
+#   optional variable      CATALOG_SYNC_DELETE=true
+#   environment            "production" (add required reviewers there for an approval step)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "examples/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write   # lets the job get short-lived AWS credentials (OIDC); no stored keys
+      contents: read
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      TF_IN_AUTOMATION: "true"
+      TF_VAR_aws_region: ${{ vars.AWS_REGION }}
+    steps:
+      - name: Check setup
+        run: |
+          for v in AWS_ROLE_ARN AWS_REGION TF_STATE_BUCKET; do
+            [ -n "${!v}" ] || { echo "::error::Repository variable $v is not set. See the README, 'Deploy from GitHub'."; exit 1; }
+          done
+        env:
+          AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+          TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ">=1.10.0"
+          terraform_wrapper: false
+
+      - name: Terraform init (state in S3)
+        run: |
+          cat > terraform/backend_override.tf <<TF
+          terraform {
+            backend "s3" {
+              bucket       = "${{ vars.TF_STATE_BUCKET }}"
+              key          = "tabledap/terraform.tfstate"
+              region       = "${{ vars.AWS_REGION }}"
+              encrypt      = true
+              use_lockfile = true
+            }
+          }
+          TF
+          terraform -chdir=terraform init -input=false
+
+      - name: Create the image registry
+        run: |
+          terraform -chdir=terraform apply -input=false -auto-approve \
+            -var-file=deploy.tfvars -target=aws_ecr_repository.app
+
+      - name: Build and push the image
+        id: image
+        run: |
+          REPO="$(terraform -chdir=terraform output -raw ecr_repository_url)"
+          aws ecr get-login-password | docker login --username AWS --password-stdin "${REPO%%/*}"
+          docker build --platform linux/amd64 --provenance=false -t "$REPO:${GITHUB_SHA}" .
+          docker push "$REPO:${GITHUB_SHA}"
+          echo "uri=$REPO:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy
+        run: |
+          terraform -chdir=terraform apply -input=false -auto-approve \
+            -var-file=deploy.tfvars -var "image_uri=${{ steps.image.outputs.uri }}"
+
+      - name: Publish dataset config files
+        run: |
+          CATALOG="$(terraform -chdir=terraform output -raw catalog_uri)"
+          if ls catalog/*.json >/dev/null 2>&1; then
+            DELETE=""
+            [ "${{ vars.CATALOG_SYNC_DELETE }}" = "true" ] && DELETE="--delete"
+            aws s3 sync catalog/ "$CATALOG" --exclude "*" --include "*.json" $DELETE
+          else
+            echo "No catalog/*.json files in the repository; nothing copied."
+          fi
+
+      - name: Smoke test
+        run: |
+          URL="$(terraform -chdir=terraform output -raw erddap_url)"
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 60 "$URL/version"; then OK=1; break; fi
+            sleep 10
+          done
+          [ -n "${OK:-}" ] || { echo "::error::$URL/version did not answer"; exit 1; }
+          {
+            echo "### Deployed"
+            echo "* ERDDAP URL: $URL"
+            echo "* Catalog: $(terraform -chdir=terraform output -raw catalog_uri)"
+            echo "* Image: ${{ steps.image.outputs.uri }}"
+          } >> "$GITHUB_STEP_SUMMARY"

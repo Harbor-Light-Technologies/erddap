@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Terraform: state and local settings never go in the repository
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform/example.tfvars
+!terraform/deploy.tfvars
+!terraform/bootstrap/example.tfvars
+backend_override.tf

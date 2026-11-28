@@ -1,0 +1,6 @@
+.git
+tests
+terraform
+docs
+**/__pycache__
+*.pyc

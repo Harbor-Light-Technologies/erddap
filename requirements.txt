@@ -1,0 +1,6 @@
+duckdb>=1.1
+pyarrow>=17
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+regex>=2024.4

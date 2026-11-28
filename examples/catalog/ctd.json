@@ -1,0 +1,54 @@
+{
+  "source": {
+    "uri": [
+      "https://example.org/data/ctd_2024.csv",
+      "https://example.org/data/ctd_2025.csv"
+    ]
+  },
+  "global_attributes": {
+    "title": "CTD casts (read from URLs)",
+    "summary": "Example of a dataset whose files are fetched by URL.",
+    "institution": "Example Org",
+    "infoUrl": "https://example.org/buoys",
+    "license": "CC-BY-4.0",
+    "cdm_data_type": "Other",
+    "subsetVariables": "station"
+  },
+  "variables": [
+    {
+      "source": "station",
+      "name": "station",
+      "type": "String",
+      "attributes": {
+        "cf_role": "timeseries_id",
+        "long_name": "Station",
+        "ioos_category": "Identifier"
+      }
+    },
+    {
+      "source": "lat",
+      "name": "latitude",
+      "type": "float"
+    },
+    {
+      "source": "lon",
+      "name": "longitude",
+      "type": "float"
+    },
+    {
+      "source": "obs_time",
+      "name": "time"
+    },
+    {
+      "source": "wtmp",
+      "name": "wtmp",
+      "type": "float",
+      "attributes": {
+        "long_name": "Water Temperature",
+        "units": "degree_C",
+        "standard_name": "sea_water_temperature",
+        "ioos_category": "Temperature"
+      }
+    }
+  ]
+}

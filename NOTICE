@@ -1,0 +1,16 @@
+tabledap-aws
+An ERDDAP-compatible tabular data API for AWS, written in Python.
+
+This product includes material derived from ERDDAP (https://github.com/ERDDAP/erddap),
+Copyright NOAA and its contributors, licensed under the Apache License, Version 2.0:
+
+  * src/tabledap_aws/writers/_erddap_metadata.py
+      a machine translation (scripts/java_to_python.py) of EDDTable.writeFGDC, the
+      ISO 19115-2 branch of EDDTable.writeISO19115 and Erddap.theSchemaDotOrgDatasetJson
+  * src/tabledap_aws/units.py
+      a port of Units2.udunitsToUcum
+  * src/tabledap_aws/data/UdunitsToUcum.properties
+  * src/tabledap_aws/data/erddap_filetypes.json
+      file type descriptions and reference URLs taken from ERDDAP's source
+  * tests/expected/*.json
+      expected outputs extracted from ERDDAP's test suite

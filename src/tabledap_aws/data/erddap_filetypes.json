@@ -1,0 +1,345 @@
+{
+ ".asc": {
+  "contentType": "text/plain",
+  "description": "View OPeNDAP-style ISO-8859-1 comma-separated text.",
+  "extension": ".asc",
+  "infoUrl": "https://docs.opendap.org/index.php/UserGuideOPeNDAPMessages#ASCII_Service",
+  "isImage": false
+ },
+ ".croissant": {
+  "contentType": "application/ld+json",
+  "description": "Download the dataset croissant schema.",
+  "extension": ".jsonld",
+  "infoUrl": "https://docs.mlcommons.org/croissant/docs/croissant-spec.html",
+  "isImage": false
+ },
+ ".csv": {
+  "contentType": "text/csv",
+  "description": "Download a ISO-8859-1 comma-separated text table (line 1: names; line 2: units; ISO 8601 times).",
+  "extension": ".csv",
+  "infoUrl": "https://en.wikipedia.org/wiki/Comma-separated_values",
+  "isImage": false
+ },
+ ".csv0": {
+  "contentType": "text/csv",
+  "description": "Download a ISO-8859-1 .csv file without column names or units. Times are ISO 8601 strings.",
+  "extension": ".csv",
+  "infoUrl": "https://en.wikipedia.org/wiki/Comma-separated_values",
+  "isImage": false
+ },
+ ".csvp": {
+  "contentType": "text/csv",
+  "description": "Download a ISO-8859-1 .csv file with line 1: name (units). Times are ISO 8601 strings.",
+  "extension": ".csv",
+  "infoUrl": "https://en.wikipedia.org/wiki/Comma-separated_values",
+  "isImage": false
+ },
+ ".das": {
+  "contentType": "text/csv",
+  "description": "View the dataset's metadata via an ISO-8859-1 OPeNDAP Dataset Attribute Structure (DAS).",
+  "extension": ".das",
+  "infoUrl": "https://docs.opendap.org/index.php/UserGuideOPeNDAPMessages#Dataset_Attribute_Structure",
+  "isImage": false
+ },
+ ".dataTable": {
+  "contentType": "application/json",
+  "description": "A JSON file formatted for use with the Google Visualization client library (Google Charts).",
+  "extension": ".json",
+  "infoUrl": "https://developers.google.com/chart/interactive/docs/reference#dataparam",
+  "isImage": false
+ },
+ ".dds": {
+  "contentType": "text/plain",
+  "description": "View the dataset's structure via an ISO-8859-1 OPeNDAP Dataset Descriptor Structure (DDS).",
+  "extension": ".dds",
+  "infoUrl": "https://docs.opendap.org/index.php/UserGuideOPeNDAPMessages#Dataset_Descriptor_Structure",
+  "isImage": false
+ },
+ ".dods": {
+  "contentType": "application/octet-stream",
+  "description": "OPeNDAP clients use this to download the data in the DODS binary format.",
+  "extension": ".dods",
+  "infoUrl": "https://docs.opendap.org/index.php/UserGuideOPeNDAPMessages#Data_Transmission",
+  "isImage": false
+ },
+ ".esriCsv": {
+  "contentType": "text/csv",
+  "description": "Download a ISO_8859_1 .csv file for ESRI's ArcGIS 9.x and below (separate date and time columns).",
+  "extension": ".csv",
+  "infoUrl": "https://support.esri.com/technical-article/000012745",
+  "isImage": false
+ },
+ ".fgdc": {
+  "contentType": "application/xml",
+  "description": "View the dataset's UTF-8 FGDC .xml metadata.",
+  "extension": ".xml",
+  "infoUrl": "https://www.fgdc.gov/standards/projects/FGDC-standards-projects/metadata/base-metadata/index_html",
+  "isImage": false
+ },
+ ".geoJson": {
+  "contentType": "application/json",
+  "description": "Download longitude,latitude,otherColumns data as a UTF-8 GeoJSON .json file.",
+  "extension": ".json",
+  "infoUrl": "http://wiki.geojson.org/Main_Page",
+  "isImage": false
+ },
+ ".htmlTable": {
+  "contentType": "text/html",
+  "description": "View a UTF-8 .html web page with the data in a table. Times are ISO 8601 strings.",
+  "extension": ".html",
+  "infoUrl": "https://www.w3schools.com/html/html_tables.asp",
+  "isImage": false
+ },
+ ".iso19115": {
+  "contentType": "application/xml",
+  "description": "View the dataset's ISO 19115/19139 UTF-8 .xml metadata using the version default for this server.",
+  "extension": ".xml",
+  "infoUrl": "https://en.wikipedia.org/wiki/Geospatial_metadata",
+  "isImage": false
+ },
+ ".iso19115_2": {
+  "contentType": "application/xml",
+  "description": "View the dataset's ISO 19115-2/19139 UTF-8 .xml metadata.",
+  "extension": ".xml",
+  "infoUrl": "https://en.wikipedia.org/wiki/Geospatial_metadata",
+  "isImage": false
+ },
+ ".iso19115_3_2016": {
+  "contentType": "application/xml",
+  "description": "View the dataset's ISO 19115-3:2016 UTF-8 .xml metadata.",
+  "extension": ".xml",
+  "infoUrl": "https://en.wikipedia.org/wiki/Geospatial_metadata",
+  "isImage": false
+ },
+ ".iso19139_2007": {
+  "contentType": "application/xml",
+  "description": "View the dataset's ISO 19139:2007 UTF-8 .xml metadata.",
+  "extension": ".xml",
+  "infoUrl": "https://en.wikipedia.org/wiki/Geospatial_metadata",
+  "isImage": false
+ },
+ ".itx": {
+  "contentType": "application/x-download",
+  "description": "Download an ISO-8859-1 Igor Text File. Each response column becomes a wave.",
+  "extension": ".itx",
+  "infoUrl": "https://www.wavemetrics.net/doc/igorman/II-09%20Data%20Import%20Export.pdf",
+  "isImage": false
+ },
+ ".json": {
+  "contentType": "application/json",
+  "description": "View a table-like UTF-8 JSON file (missing value = 'null'; times are ISO 8601 strings).",
+  "extension": ".json",
+  "infoUrl": "https://www.json.org/",
+  "isImage": false
+ },
+ ".jsonlCSV": {
+  "contentType": "application/x-jsonlines",
+  "description": "View a UTF-8 JSON Lines CSV file without column names (mv = 'null'; times are ISO 8601 strings).",
+  "extension": ".jsonl",
+  "infoUrl": "https://jsonlines.org/",
+  "isImage": false
+ },
+ ".jsonlCSV1": {
+  "contentType": "application/x-jsonlines",
+  "description": "View a UTF-8 JSON Lines CSV file with column names on line 1 (mv = 'null'; times are ISO 8601 strings).",
+  "extension": ".jsonl",
+  "infoUrl": "https://jsonlines.org/",
+  "isImage": false
+ },
+ ".jsonlKVP": {
+  "contentType": "application/x-jsonlines",
+  "description": "View a UTF-8 JSON Lines file with Key:Value pairs (missing value = 'null'; times are ISO 8601 strings).",
+  "extension": ".jsonl",
+  "infoUrl": "https://jsonlines.org/",
+  "isImage": false
+ },
+ ".largePdf": {
+  "contentType": "application/pdf",
+  "description": "View a large .pdf image file with a graph or map.",
+  "extension": ".pdf",
+  "infoUrl": "https://www.adobe.com/acrobat/about-adobe-pdf.html",
+  "isImage": true
+ },
+ ".largePng": {
+  "contentType": "image/png",
+  "description": "View a large .png image file with a graph or map.",
+  "extension": ".png",
+  "infoUrl": "http://www.libpng.org/pub/png/",
+  "isImage": true
+ },
+ ".mat": {
+  "contentType": "application/x-download",
+  "description": "Download a MATLAB binary file.",
+  "extension": ".mat",
+  "infoUrl": "https://www.mathworks.com/",
+  "isImage": false
+ },
+ ".nc": {
+  "contentType": "application/x-netcdf",
+  "description": "Download a flat, table-like, NetCDF-3 binary file with COARDS/CF/ACDD metadata.",
+  "extension": ".nc",
+  "infoUrl": "https://www.unidata.ucar.edu/software/netcdf/",
+  "isImage": false
+ },
+ ".nc4": {
+  "contentType": "",
+  "description": "Download a flat, table-like, NetCDF-4 binary file with COARDS/CF/ACDD metadata.",
+  "extension": ".nc",
+  "infoUrl": "https://www.unidata.ucar.edu/software/netcdf/",
+  "isImage": false
+ },
+ ".nc4Header": {
+  "contentType": "",
+  "description": "View the UTF-8 header (the metadata) for the NetCDF-4 .nc file.",
+  "extension": ".txt",
+  "infoUrl": "https://linux.die.net/man/1/ncdump",
+  "isImage": false
+ },
+ ".ncCF": {
+  "contentType": "application/x-netcdf",
+  "description": "Download a NetCDF-3 CF Discrete Sampling Geometries file (Contiguous Ragged Array).",
+  "extension": ".nc",
+  "infoUrl": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.8/cf-conventions.html#discrete-sampling-geometries",
+  "isImage": false
+ },
+ ".ncCFHeader": {
+  "contentType": "text/plain",
+  "description": "View the UTF-8 header (the metadata) for the .ncCF file.",
+  "extension": ".txt",
+  "infoUrl": "https://linux.die.net/man/1/ncdump",
+  "isImage": false
+ },
+ ".ncCFMA": {
+  "contentType": "application/x-netcdf",
+  "description": "Download a NetCDF-3 CF Discrete Sampling Geometries file (Multidimensional Array).",
+  "extension": ".nc",
+  "infoUrl": "https://www.ncei.noaa.gov/netcdf-templates",
+  "isImage": false
+ },
+ ".ncCFMAHeader": {
+  "contentType": "text/plain",
+  "description": "View the UTF-8 header (the metadata) for the .ncCFMA file.",
+  "extension": ".txt",
+  "infoUrl": "https://linux.die.net/man/1/ncdump",
+  "isImage": false
+ },
+ ".ncHeader": {
+  "contentType": "text/plain",
+  "description": "View the UTF-8 header (the metadata) for the NetCDF-3 .nc file.",
+  "extension": ".txt",
+  "infoUrl": "https://linux.die.net/man/1/ncdump",
+  "isImage": false
+ },
+ ".nccsv": {
+  "contentType": "text/csv",
+  "description": "Download a NetCDF-3-like 7-bit ASCII NCCSV .csv file with COARDS/CF/ACDD metadata.",
+  "extension": ".csv",
+  "infoUrl": "https://erddap.github.io/docs/user/nccsv-1.20",
+  "isImage": false
+ },
+ ".nccsvMetadata": {
+  "contentType": "text/csv",
+  "description": "View the dataset's metadata as the top half of a 7-bit ASCII NCCSV .csv file.",
+  "extension": ".csv",
+  "infoUrl": "https://erddap.github.io/docs/user/nccsv-1.20",
+  "isImage": false
+ },
+ ".ncoJson": {
+  "contentType": "application/json",
+  "description": "Download a UTF-8 NCO lvl=2 JSON file with COARDS/CF/ACDD metadata.",
+  "extension": ".json",
+  "infoUrl": "https://nco.sourceforge.net/nco.html#json",
+  "isImage": false
+ },
+ ".ncoJsonHeader": {
+  "contentType": "application/json",
+  "description": "View the UTF-8 header (the metadata) for an NCO lvl=2 JSON file.",
+  "extension": ".json",
+  "infoUrl": "https://nco.sourceforge.net/nco.html#json",
+  "isImage": false
+ },
+ ".odvTxt": {
+  "contentType": "text/plain",
+  "description": "Download longitude,latitude,time,otherColumns as an ISO-8859-1 ODV Generic Spreadsheet File (.txt).",
+  "extension": ".txt",
+  "infoUrl": "https://odv.awi.de/en/documentation/",
+  "isImage": false
+ },
+ ".parquet": {
+  "contentType": "application/parquet",
+  "description": "Download as a parquet file. Metadata contains column names (\"column_names\") and units (\"column_units\").",
+  "extension": ".parquet",
+  "infoUrl": "https://parquet.apache.org/",
+  "isImage": false
+ },
+ ".parquetWMeta": {
+  "contentType": "application/parquet",
+  "description": "Download as a parquet file with detailed metadata.",
+  "extension": ".parquet",
+  "infoUrl": "https://parquet.apache.org/",
+  "isImage": false
+ },
+ ".pdf": {
+  "contentType": "application/pdf",
+  "description": "View a standard, medium-sized .pdf image file with a graph or map.",
+  "extension": ".pdf",
+  "infoUrl": "https://www.adobe.com/acrobat/about-adobe-pdf.html",
+  "isImage": true
+ },
+ ".png": {
+  "contentType": "image/png",
+  "description": "View a standard, medium-sized .png image file with a graph or map.",
+  "extension": ".png",
+  "infoUrl": "http://www.libpng.org/pub/png/",
+  "isImage": true
+ },
+ ".smallPdf": {
+  "contentType": "application/pdf",
+  "description": "View a small .pdf image file with a graph or map.",
+  "extension": ".pdf",
+  "infoUrl": "https://www.adobe.com/acrobat/about-adobe-pdf.html",
+  "isImage": true
+ },
+ ".smallPng": {
+  "contentType": "image/png",
+  "description": "View a small .png image file with a graph or map.",
+  "extension": ".png",
+  "infoUrl": "http://www.libpng.org/pub/png/",
+  "isImage": true
+ },
+ ".transparentPng": {
+  "contentType": "image/png",
+  "description": "View a .png image file (just the data, without axes, landmask, or legend).",
+  "extension": ".png",
+  "infoUrl": "http://www.libpng.org/pub/png/",
+  "isImage": true
+ },
+ ".tsv": {
+  "contentType": "text/tab-separated-values",
+  "description": "Download a ISO-8859-1 tab-separated text table (line 1: names; line 2: units; ISO 8601 times).",
+  "extension": ".tsv",
+  "infoUrl": "https://jkorpela.fi/TSV.html",
+  "isImage": false
+ },
+ ".tsv0": {
+  "contentType": "text/tab-separated-values",
+  "description": "Download a ISO-8859-1 .tsv file without column names or units. Times are ISO 8601 strings.",
+  "extension": ".tsv",
+  "infoUrl": "https://jkorpela.fi/TSV.html",
+  "isImage": false
+ },
+ ".tsvp": {
+  "contentType": "text/tab-separated-values",
+  "description": "Download a ISO-8859-1 .tsv file with line 1: name (units). Times are ISO 8601 strings.",
+  "extension": ".tsv",
+  "infoUrl": "https://jkorpela.fi/TSV.html",
+  "isImage": false
+ },
+ ".wav": {
+  "contentType": "audio/wav",
+  "description": "Download a .wav audio file. All columns must be numeric and of the same type.",
+  "extension": ".wav",
+  "infoUrl": "https://en.wikipedia.org/wiki/WAV",
+  "isImage": false
+ }
+}

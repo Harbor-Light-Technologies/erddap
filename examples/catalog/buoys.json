@@ -1,0 +1,52 @@
+{
+  "source": {
+    "uri": "s3://REPLACE-WITH-YOUR-BUCKET/buoys/*.csv"
+  },
+  "global_attributes": {
+    "title": "Buoy observations",
+    "summary": "Observations from our buoys.",
+    "institution": "Example Org",
+    "infoUrl": "https://example.org/buoys",
+    "license": "CC-BY-4.0",
+    "cdm_data_type": "TimeSeries",
+    "cdm_timeseries_variables": "station,latitude,longitude",
+    "subsetVariables": "station,latitude,longitude"
+  },
+  "variables": [
+    {
+      "source": "station",
+      "name": "station",
+      "type": "String",
+      "attributes": {
+        "cf_role": "timeseries_id",
+        "long_name": "Station",
+        "ioos_category": "Identifier"
+      }
+    },
+    {
+      "source": "lat",
+      "name": "latitude",
+      "type": "float"
+    },
+    {
+      "source": "lon",
+      "name": "longitude",
+      "type": "float"
+    },
+    {
+      "source": "obs_time",
+      "name": "time"
+    },
+    {
+      "source": "wtmp",
+      "name": "wtmp",
+      "type": "float",
+      "attributes": {
+        "long_name": "Water Temperature",
+        "units": "degree_C",
+        "standard_name": "sea_water_temperature",
+        "ioos_category": "Temperature"
+      }
+    }
+  ]
+}
